@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector//Edge Consultancy — Ideas In. Results Out.</title>
+<meta name="description" content="Vector//Edge Consultancy — straight-talking business consulting for small and mid-sized businesses. Ideas in. Results out.">
+<style>
+  :root{
+    --bg:#0f1316;
+    --bg-2:#131a1f;
+    --line:rgba(255,255,255,.14);
+    --muted:#93a1ab;
+    --text:#f4f7f9;
+    --cyan:#19b5fe;
+    --teal:#1d6e95;
+    --radius:2px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,19,22,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{height:34px;width:auto;display:block}
+  .nav-links{display:flex;gap:32px;align-items:center;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    border:1px solid var(--line);padding:10px 18px;border-radius:var(--radius);
+    color:var(--text)!important;font-weight:600;
+  }
+  .nav-cta:hover{border-color:var(--cyan);color:var(--cyan)!important}
+  @media(max-width:860px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:120px 0 96px;
+    background:
+      radial-gradient(900px 480px at 78% -10%, rgba(25,181,254,.16), transparent 60%),
+      radial-gradient(700px 420px at 0% 110%, rgba(29,110,149,.14), transparent 55%);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);
+    font-weight:700;margin-bottom:26px;
+  }
+  h1{
+    font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.022em;
+    font-weight:800;margin:0 0 30px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(180deg,var(--cyan),var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{font-size:clamp(19px,2.1vw,24px);max-width:760px;color:#c8d3da;margin:0 0 42px}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:18px 30px;border-radius:var(--radius);
+    font-weight:700;font-size:16px;letter-spacing:.02em;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--cyan),var(--teal));color:#041318;
+    box-shadow:0 12px 40px rgba(25,181,254,.22);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(25,181,254,.34)}
+  .btn-ghost{border:1px solid var(--line);margin-left:14px}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:104px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;gap:24px;align-items:baseline;margin-bottom:52px}
+  .sec-num{font-size:14px;letter-spacing:.18em;color:var(--cyan);font-weight:700;flex:0 0 auto}
+  .sec-title{font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;font-weight:800;margin:0;line-height:1.05}
+  .sec-sub{color:var(--muted);max-width:700px;margin:0 0 52px 0}
+
+  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr;gap:36px}}
+  .big-quote{
+    font-size:clamp(24px,2.8vw,34px);line-height:1.25;letter-spacing:-.02em;font-weight:600;margin:0;
+  }
+  .big-quote span{color:var(--cyan)}
+  .prose p{color:#c8d3da;margin:0 0 20px}
+  .prose p:last-child{margin-bottom:0}
+
+  /* ---------- SERVICES ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .card{background:var(--bg);padding:36px 30px;transition:background .25s}
+  .card:hover{background:var(--bg-2)}
+  .card-n{font-size:13px;letter-spacing:.2em;color:var(--cyan);font-weight:700;margin-bottom:26px}
+  .card h3{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:16px;margin:0}
+  @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:12px}
+  .step{border-top:2px solid var(--cyan);padding-top:20px}
+  .step-n{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.16);margin-bottom:14px}
+  .step h3{font-size:18px;margin:0 0 8px}
+  .step p{font-size:15px;color:var(--muted);margin:0}
+  @media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+  .about-photo{
+    border:1px solid var(--line);background:var(--bg-2);
+    aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .about-text p{color:#c8d3da;margin:0 0 20px;font-size:19px}
+  .about-text p:last-child{margin-bottom:0}
+  .about-text strong{color:var(--text)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    border-bottom:0;
+    background:
+      radial-gradient(800px 380px at 50% 100%, rgba(25,181,254,.14), transparent 60%);
+  }
+  .contact h2{font-size:clamp(34px,5vw,68px);letter-spacing:-.03em;line-height:1.02;margin:0 0 24px;max-width:900px}
+  .contact p{color:var(--muted);max-width:620px;margin:0 0 38px;font-size:19px}
+  .contact-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .contact .btn-ghost{margin-left:0}
+  .contact-note{margin-top:26px;font-size:14px;color:var(--muted);letter-spacing:.02em}
+
+  footer{
+    padding:32px 0;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);letter-spacing:.04em;
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <!-- LOGO PLACEHOLDER: swap assets/logo-placeholder.jpg for the final designer logo -->
+    <a class="logo" href="#top" aria-label="Vector//Edge Consultancy">
+      <img src="assets/logo.png" alt="Vector//Edge">
+    </a>
+    <nav class="nav-links">
+      <a href="#problem">Why</a>
+      <a href="#services">What</a>
+      <a href="#process">How</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Vector//Edge Consultancy</div>
+      <h1>Ideas in.<br><em>Results out.</em></h1>
+      <p class="lede">Straight-talking consultancy for small and mid-sized businesses stuck in a loop — or unable to crack the one issue holding the whole thing back. I get in, get on the tools, and stay until the problem is actually solved.</p>
+      <div>
+        <a class="btn btn-primary" href="mailto:josef@vectoredge.com.au?subject=Enquiry%20%E2%80%94%20Vector%2F%2FEdge%20Consultancy">Start a conversation →</a>
+        <a class="btn btn-ghost" href="#services">What I do</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <h2 class="sec-title">Why most advice doesn't stick</h2>
+      </div>
+      <div class="two-col">
+        <p class="big-quote">The usual consultant hands you a report, takes the cheque, and leaves you wanting more. <span>I don't work that way.</span></p>
+        <div class="prose">
+          <p>I get in and get on the tools with you. Learning the business hands-on means the advice is informed — not guessed.</p>
+          <p>Physics and chemistry taught me to work the scientific method: find the real problem, test what's actually going on, then build a path that removes the hurdle for good.</p>
+          <p>Once it's fixed, we streamline the fat and then scale — properly, not by hoping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <h2 class="sec-title">What I can help with</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-n">S/01</div>
+          <h3>Business strategy &amp; growth</h3>
+          <p>Finding what's holding the business back and building the plan that moves it forward.</p>
+        </article>
+        <article class="card">
+          <div class="card-n">S/02</div>
+          <h3>People &amp; culture</h3>
+          <p>Staff management, training and conflict resolution — teams that actually work together.</p>
+        </article>
+        <article class="card">
+          <div class="card-n">S/03</div>
+          <h3>OHS &amp; risk advisory</h3>
+          <p>Compliance and risk mitigation, handled plainly so it holds up and doesn't slow you down.</p>
+        </article>
+        <article class="card">
+          <div class="card-n">S/04</div>
+          <h3>Sales &amp; market intelligence</h3>
+          <p>Sales, distribution and market analysis — knowing where the next win actually is.</p>
+        </article>
+        <article class="card">
+          <div class="card-n">S/05</div>
+          <h3>Brand, content &amp; clients</h3>
+          <p>Rebranding, social content and the work that keeps clients coming back.</p>
+        </article>
+        <article class="card" style="background:var(--bg-2)">
+          <div class="card-n">S/06</div>
+          <h3>Outside the box</h3>
+          <p>Retail, digital or brick and mortar, creative businesses — if you're open to a fresh angle, I'll find it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <h2 class="sec-title">How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01</div>
+          <h3>Analyse</h3>
+          <p>Understand the problem the way it really is — not the way it's been described.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <h3>Find solutions</h3>
+          <p>Work through the options and land on one that fits how you actually operate.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <h3>Implement</h3>
+          <p>Get on the tools and put the solution in place with you, not at you.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <h3>Streamline</h3>
+          <p>Cut the fat so the fix holds and the business runs cleaner than before.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">05</div>
+          <h3>Scale</h3>
+          <p>Once the cogs are turning without friction, grow on purpose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <h2 class="sec-title">About</h2>
+      </div>
+      <div class="about-grid" style="grid-template-columns:1fr">
+        <div class="about-text" style="max-width:820px">
+          <p>Over the years I've worked across commercial spaces, beverage and retail, social media and content creation, marketing, scientific research and corporate environments. Along the way I've helped take ideas from scratch to companies turning over millions a year.</p>
+          <p>I simplify what's not working, streamline what matters, and help you scale what's next.</p>
+          <p><strong>Serious when it's time to work — human the rest of the time.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-num">05</div><h2 class="sec-title">Let's talk about what's slowing your business down.</h2></div>
+      <p>Email is the easiest way in. You'll get a short questionnaire back so we both know whether it's a fit before anyone's time is wasted.</p>
+      <div class="contact-row">
+        <a class="btn btn-primary" href="mailto:josef@vectoredge.com.au?subject=Enquiry%20%E2%80%94%20Vector%2F%2FEdge%20Consultancy">Email Vector//Edge →</a>
+        <a class="btn btn-ghost" href="mailto:josef@vectoredge.com.au">josef@vectoredge.com.au</a>
+      </div>
+      <div class="contact-note">Enquiries land directly with Josef. Serious enquiries get a reply.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;width:100%">
+    <div>© 2026 Vector//Edge Consultancy · vectoredge.com.au</div>
+    <div>Ideas In. Results Out.</div>
+  </div>
+</footer>
+
+</body>
+</html>
