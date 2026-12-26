@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <rect width="1200" height="300" fill="#f1eee7"/>
+  <text x="40" y="210" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="210" letter-spacing="-8" fill="#111111">Vector<tspan fill="#8e1b1b">//</tspan>Edge</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 380" width="1400" height="380">
+  <rect width="1400" height="380" fill="#f1eee7"/>
+  <g transform="translate(40,70)">
+    <rect width="240" height="240" fill="#111111"/>
+    <rect x="-42" y="108" width="324" height="26" fill="#f1eee7" transform="rotate(-28 120 120)"/>
+  </g>
+  <text x="330" y="255" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="900" font-size="170" letter-spacing="-6" fill="#111111">Vector<tspan fill="#8e1b1b">//</tspan>Edge</text>
+</svg>
